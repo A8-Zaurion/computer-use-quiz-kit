@@ -106,7 +106,7 @@ UNTIL 完成率 100%
 | 文件 | 内容 |
 |---|---|
 | `references/computer-use-setup.md` | 安装、配置、信任、验证、工具速查、坐标公式、性能说明 |
-| `references/quiz-workflow.md` | 页面状态机、坐标锚点、题库检索法、坑、见面课实录（不含答案表） |
+| `references/quiz-workflow.md` | 页面状态机、坐标锚点、题库检索法、坑、见面课复盘结论（不含逐题答案） |
 | `assets/mcp.json` | MCP 配置模板（已关遥测） |
 | `scripts/setup_computer_use.ps1` | 幂等安装脚本，只合并 `windows-mcp` 条目，不覆盖其他配置 |
 
