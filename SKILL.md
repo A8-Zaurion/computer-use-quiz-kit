@@ -56,7 +56,7 @@ FOR each question:
   S1  Snapshot(use_dom=true, use_vision=false, use_ui_tree=true)
       -> 读题干、全部选项文字、当前完成率、按钮 B=(bx,by)
       -> bx 变了按 §1 重算 x；by 变了按 offset 重算 y_A
-  S2  按内容匹配答案（references/quiz-workflow.md），把「选项坐标」+「按钮坐标」
+  S2  按内容判断答案（方法见 references/quiz-workflow.md 的检索一节），把「选项坐标」+「按钮坐标」
       放进同一次 MultiSelect(locs=[..., [bx,by]], press_ctrl=false)
       -> 一次往返完成「勾选 + 保存 + 进入下一题」
   S3  下一轮 Snapshot 校验完成率 +10%（10 题卷）或 +20%（5 题卷）；
@@ -72,7 +72,7 @@ UNTIL 完成率 100%
 瓶颈是**工具往返轮次 + 每轮模型推理**，不是鼠标点击本身（单次点击约 0.2–0.5 s）。优先级：
 
 1. **合并点击**：`MultiSelect` 在 `press_ctrl=false` 时是任意坐标顺序连点，把「取消旧勾 + 选项 + 下一题/保存」合并成一次；`[[提交],[确定]]` 也可合并（多次实测成功）。
-2. **题库命中就别联网**：先查 `references/quiz-workflow.md`。旧版题库卷（如第五单元）可全程零检索，10 题仅 21 次桌面调用；新版卷才按题干精确检索。
+2. **本套件不内置答案表**：题目按选项内容判断，必要时用 `references/quiz-workflow.md` §3 的检索法现查。历史实测：题库能命中的旧版卷可全程零检索，10 题仅 21 次桌面调用；新版卷需按题干精确检索。
 3. **带图 Snapshot 只在必要时用**：首题校准、怀疑草稿、完成率不涨。其余题用纯 DOM 文字。
 4. **题卡优先于完成率**：灰=未答、蓝=已答/草稿、绿=对、红=错；只做灰题。
 5. **并行独立调用**：检索与界面校准互不依赖时同一轮一起发。
@@ -106,7 +106,7 @@ UNTIL 完成率 100%
 | 文件 | 内容 |
 |---|---|
 | `references/computer-use-setup.md` | 安装、配置、信任、验证、工具速查、坐标公式、性能说明 |
-| `references/quiz-workflow.md` | 页面状态机、坐标锚点、各章答案（按内容）、见面课实录、检索法、坑 |
+| `references/quiz-workflow.md` | 页面状态机、坐标锚点、题库检索法、坑、见面课实录（不含答案表） |
 | `assets/mcp.json` | MCP 配置模板（已关遥测） |
 | `scripts/setup_computer_use.ps1` | 幂等安装脚本，只合并 `windows-mcp` 条目，不覆盖其他配置 |
 
